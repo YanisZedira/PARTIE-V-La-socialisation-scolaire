@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sociologie de l'Éducation — Partie V — Cours + Flashcards</title>
+<meta name="description" content="La socialisation scolaire — Émilie Grisez — UVSQ 2025-2026" />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#f472b6;
+    --accent-2:#a78bfa;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#db2777;
+    --accent-2:#7c3aed;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(244,114,182,.15), rgba(167,139,250,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent);
+  }
+
+  .hero h1{margin:0 0 6px; font-size: clamp(18px, 3.5vw, 30px)}
+  .hero .sub{margin:0; color:var(--muted)}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform;
+    user-select:none;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 440px 1fr } }
+
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(244,114,182,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap;}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 12px; font-weight:700; font-size:12px}
+  .score .pill.good{background:rgba(52,211,153,.2); color:var(--ok); border-color:var(--ok)}
+  .score .pill.bad{background:rgba(251,113,133,.2); color:var(--danger); border-color:var(--danger)}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  
+  .fc-cardwrap{margin-top:12px; min-height: 260px;}
+  
+  .flashcard{
+    position: relative; width: 100%; min-height: 260px; cursor: pointer;
+    border-radius: 16px; border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(244,114,182,.08), rgba(167,139,250,.08));
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  
+  .fc-face{
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .fc-front{background: linear-gradient(135deg, rgba(244,114,182,.1), rgba(167,139,250,.05)); opacity: 1; visibility: visible;}
+  .fc-back{background: linear-gradient(135deg, rgba(167,139,250,.1), rgba(244,114,182,.05)); opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-front{opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-back{opacity: 1; visibility: visible;}
+  
+  .fc-label{font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); margin-bottom: 12px; padding: 4px 12px; background: rgba(244,114,182,.15); border-radius: 20px;}
+  .fc-back .fc-label{color: var(--accent-2); background: rgba(167,139,250,.15);}
+  .fc-q{font-weight: 700; font-size: 17px; line-height: 1.5; color: var(--text); max-width: 100%;}
+  .fc-a{font-size: 15px; color: var(--text); line-height: 1.6; white-space: pre-line; max-width: 100%; overflow-y: auto; max-height: 180px;}
+  .fc-hint{color: var(--muted); font-size: 12px; margin-top: 16px; padding: 6px 12px; background: rgba(163,173,194,.1); border-radius: 8px;}
+  .fc-result-btns{display: flex; gap: 12px; margin-top: 16px; justify-content: center;}
+  .fc-result-btns .btn{flex: 1; padding: 14px 20px; font-size: 15px;}
+  
+  .btn.icon{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:14px;}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 11px; color: var(--muted);}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;}
+  .card h2{margin-top:0; font-size: clamp(18px, 3vw, 26px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .card h4{color:var(--accent-2); margin-top: 1.2rem; margin-bottom: 0.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(244,114,182,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.points{border-left-color:#60a5fa; background:linear-gradient(90deg, rgba(96,165,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:12px;}
+  .muted{color:var(--muted)}
+  blockquote{border-left:3px solid var(--accent-2); margin:12px 0; padding:8px 14px; background:rgba(167,139,250,.05); border-radius:0 8px 8px 0; font-style:italic;}
+  
+  table.data{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;}
+  table.data th, table.data td{padding:8px 6px; border:1px solid var(--border); text-align:left;}
+  table.data th{background:var(--chip); font-weight:700;}
+  table.data tr:nth-child(even){background:rgba(122,162,255,.03);}
+
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>🎓 SOCIOLOGIE DE L'ÉDUCATION — PARTIE V</h1>
+    <p class="sub">La socialisation scolaire | Émilie Grisez — UVSQ 2025-2026</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Socialisation</span></h2>
+      </div>
+      <p class="meta"><span class="key">Espace</span> retourner · <span class="key">←</span> <span class="key">→</span> naviguer · <span class="key">G</span> su · <span class="key">B</span> pas su</p>
+
+      <div class="score">
+        <span class="pill">Carte <b id="fcIndex">1</b> / <b id="fcTotal">-</b></span>
+        <span class="pill good">✅ <b id="fcGood">0</b></span>
+        <span class="pill bad">❌ <b id="fcBad">0</b></span>
+      </div>
+      <div class="progress"><i id="fcBar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon primary" id="btnFlip">🔄 Retourner</button>
+        <button class="btn icon" id="btnNext">Suiv. ➡️</button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <button class="btn icon" id="btnReset">🔁 Reset</button>
+        <button class="btn icon" id="btnSpeak">🔊 Écouter</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-label">❓ Question</div>
+            <div class="fc-q" id="fcQuestion">Chargement...</div>
+            <div class="fc-hint">Cliquez ou <span class="key">Espace</span></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">✅ Réponse</div>
+            <div class="fc-a" id="fcAnswer">Chargement...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-result-btns">
+        <button class="btn icon success" id="btnKnew">✅ J'ai su</button>
+        <button class="btn icon danger-btn" id="btnDidntKnow">❌ Je n'ai pas su</button>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <div class="card">
+        <h2>📚 Sommaire — Partie V</h2>
+        <div class="toc">
+          <a href="#intro">Introduction</a>
+          <a href="#theories">A. Théories macrosociologiques</a>
+          <a href="#curriculum">B. Sociologie du curriculum</a>
+          <a href="#socialisation">C. Socialisation par niveau</a>
+          <a href="#vocabulary">Vocabulaire</a>
+          <a href="#synthese">Synthèse</a>
+        </div>
+      </div>
+
+      <!-- INTRODUCTION -->
+      <section class="card" id="intro">
+        <div class="copybar"><button class="btn ghost" data-copy="#intro">📋 Copier</button></div>
+        <h2>Introduction — La socialisation scolaire</h2>
+        
+        <div class="callout points">
+          <p><strong>Questions centrales de cette partie :</strong></p>
+          <ul>
+            <li>À quoi l'école <strong>socialise-t-elle</strong> les élèves / étudiant·es ?</li>
+            <li>Que <strong>cherche-t-elle à produire</strong> ?</li>
+            <li>Quel <strong>individu</strong> l'école cherche-t-elle à <strong>façonner</strong> ?</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Plan de la Partie V :</strong></p>
+          <ul>
+            <li><strong>A.</strong> Principales théories macrosociologiques de la socialisation scolaire</li>
+            <li><strong>B.</strong> La sociologie du curriculum</li>
+            <li><strong>C.</strong> La socialisation scolaire au travers des savoirs, de la discipline et du groupe de pairs</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- A. THÉORIES MACROSOCIOLOGIQUES -->
+      <section class="card" id="theories">
+        <div class="copybar"><button class="btn ghost" data-copy="#theories">📋 Copier</button></div>
+        <h2>A. Principales théories macrosociologiques de la socialisation scolaire</h2>
+        
+        <h3>1) Les théories durkheimiennes</h3>
+
+        <div class="callout">
+          <p>Pour <strong>Durkheim</strong>, les idéaux pédagogiques, les programmes et les méthodes éducatives <mark>reflètent ou relaient les valeurs dominantes</mark> à différentes époques.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>L'évolution pédagogique en France (1938) :</strong></p>
+          <ul>
+            <li>L'école française a été largement influencée par le <strong>projet chrétien de transformation des individus</strong></li>
+            <li>L'enseignement scolaire dérive d'une volonté de <strong>conversion</strong> soutenue par la prédication</li>
+            <li>Citation : « Pour inculquer des pratiques, un simple dressage machinal suffit, mais des idées, des sentiments, ne peuvent se communiquer que par la voie de l'enseignement »</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Influence du modèle jésuite sur l'école secondaire :</strong></p>
+          <ul>
+            <li>Regroupement des élèves par âges et niveaux</li>
+            <li>Exercices, dissertations</li>
+            <li>Classements, honneurs et prix</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Importance de la corporation enseignante :</strong></p>
+          <p>Constitution d'une corporation enseignante s'émancipant du pouvoir des évêques et des examens dans la constitution de <strong>monopoles et privilèges corporatistes</strong> (Dubet, 2014).</p>
+        </div>
+
+        <h3>2) Les théories marxistes de la correspondance</h3>
+
+        <div class="callout danger">
+          <p><strong>Thèse centrale :</strong> Il existe une <mark>correspondance structurale</mark> entre :</p>
+          <ul>
+            <li>Les normes et valeurs que les jeunes <strong>intériorisent à l'école</strong></li>
+            <li>Celles que les employeur·euses capitalistes <strong>attendent des futur·es employé·es</strong> en haut et en bas de l'échelle sociale</li>
+          </ul>
+          <p class="muted">(Et non aux besoins technologiques ou au souhait de développer les connaissances intellectuelles)</p>
+        </div>
+
+        <h4>Baudelot & Establet, L'école capitaliste en France (1971)</h4>
+
+        <div class="callout points">
+          <p>Derrière la façade d'une apparente unité, existence de <strong>deux réseaux scolaires</strong> :</p>
+          <table class="data">
+            <thead>
+              <tr><th>Réseau</th><th>Objectif</th><th>Idéologie transmise</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Primaire-professionnel</strong></td><td>Main d'œuvre manuelle docile</td><td>Élèves « occupé·es » avant entrée précoce sur le marché du travail</td></tr>
+              <tr><td><strong>Secondaire-supérieur</strong></td><td>Cadres en charge d'opérations intellectuelles</td><td>Véritable préparation à l'encadrement</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Bowles & Gintis, Schooling in Capitalist America (1976)</h4>
+
+        <div class="callout">
+          <p>La <strong>hiérarchie et l'aliénation</strong> (non-participation des enseignant·es et des élèves à la définition de ce qui est enseigné) sont au cœur des relations pédagogiques comme des relations de travail.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Correspondance entre niveaux éducatifs et niveaux professionnels :</strong></p>
+          <table class="data">
+            <thead>
+              <tr><th>Niveau</th><th>En éducation</th><th>Qualités valorisées</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Bas</strong></td><td>Secondaire moyen/supérieur</td><td>Obéissance aux règles</td></tr>
+              <tr><td><strong>Intermédiaire</strong></td><td>Supérieur court</td><td>Fiabilité, travail sans supervision directe</td></tr>
+              <tr><td><strong>Supérieur</strong></td><td>Supérieur long</td><td>Initiative, leadership, innovation</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Critiques de ces modèles marxistes :</strong></p>
+          <ul>
+            <li>Caractère <strong>peu fin</strong> de l'argumentation</li>
+            <li><strong>Absence d'étayage empirique</strong> et non vérification des hypothèses</li>
+          </ul>
+        </div>
+
+        <h3>3) Les théories d'inspiration wébérienne</h3>
+
+        <div class="callout">
+          <p>L'école dispose d'une <strong>autonomie relative</strong> vis-à-vis du monde de la production liée à son rôle culturel…</p>
+          <p>… ce qui ne l'empêche pas de faire l'objet de <strong>stratégies de contrôle</strong> de la part des groupes dominants.</p>
+        </div>
+
+        <h4>R. Collins (1971, 1979)</h4>
+
+        <div class="callout danger">
+          <p><strong>Thèses de Collins :</strong></p>
+          <ul>
+            <li>Le fonctionnement de l'école = résultat des <strong>conflits entre groupes de statut dominants</strong></li>
+            <li>L'école ne récompense pas les plus compétent·es mais celles/ceux qui correspondent aux <strong>critères valorisés par les groupes dominants</strong></li>
+            <li>Elle développe des mécanismes de <mark>cooptation</mark> plutôt que de mise en compétition</li>
+            <li>L'élévation des niveaux d'étude sert les stratégies de <strong>monopolisation des meilleures positions sociales</strong></li>
+          </ul>
+        </div>
+
+        <h4>Bourdieu et Passeron — L'autonomie de l'école</h4>
+
+        <div class="callout points">
+          <p><strong>Trois interprétations de l'autonomie relative de l'école :</strong></p>
+        </div>
+
+        <div class="callout">
+          <p><strong>1. L'autonomie comme « illusion » :</strong></p>
+          <p>L'école relaie les conceptions des groupes dominants de façon complexe, créative et souvent invisible, en masquant sous des formes scolaires l'emprise des modèles culturels dominants et en la légitimant via les examens et titres scolaires.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>2. Une autonomie limitée mais réelle liée à :</strong></p>
+          <ul>
+            <li>L'<strong>inertie de l'école</strong> et sa capacité à intégrer les pressions extérieures dans des formes traditionnelles</li>
+            <li>Le développement d'une <strong>bureaucratie scolaire</strong> (notamment des examens) créant des modalités de classement concurrentes</li>
+            <li>Le <strong>poids de la corporation enseignante</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>3. Une autonomie dans la dépendance :</strong></p>
+          <p>L'école peut jouer de la <strong>concurrence entre les fractions économiques et culturelles</strong> des classes supérieures, s'appuyant sur les secondes (plus liées aux titres scolaires) pour résister aux demandes plus instrumentales des premières (van Zanten, 2005).</p>
+        </div>
+
+        <h3>4) Une théorie d'inspiration multiple : la « forme scolaire »</h3>
+
+        <div class="callout danger">
+          <p><strong>Vincent (1980) :</strong> La <mark>« forme scolaire »</mark> relaye un modèle de rationalité occidentale et des valeurs morales associées.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Caractéristiques de la forme scolaire :</strong></p>
+          <ul>
+            <li>Apparaît en Occident entre le <strong>16e et le 18e siècle</strong>, se substituant à l'apprentissage par ouï-dire, voir faire</li>
+            <li>Privilégie <strong>l'écrit</strong></li>
+            <li>Entraîne la <strong>séparation de l'écolier·e</strong> par rapport à la vie adulte</li>
+            <li>Sépare le <strong>savoir</strong> par rapport au <strong>faire</strong></li>
+            <li>Entraîne une <strong>rationalisation du temps</strong></li>
+            <li>Multiplication et répétition d'<strong>exercices</strong> comme fin en soi</li>
+            <li>Exige la <strong>soumission à des règles</strong>, une discipline spécifique remplaçant l'ancienne relation personnelle teintée d'affectivité</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Extension de la forme scolaire hors de l'école (Vincent, 1994) :</strong></p>
+          <p>Le mode scolaire de transmission est devenu le <mark>mode légitime et dominant</mark> dans d'autres sphères : famille, crèche, activités extrascolaires…</p>
+        </div>
+      </section>
+
+      <!-- B. SOCIOLOGIE DU CURRICULUM -->
+      <section class="card" id="curriculum">
+        <div class="copybar"><button class="btn ghost" data-copy="#curriculum">📋 Copier</button></div>
+        <h2>B. La sociologie du curriculum</h2>
+        
+        <h3>1) Définition du curriculum</h3>
+
+        <div class="callout">
+          <p><strong>Curriculum scolaire (Forquin, 1983) :</strong></p>
+          <p>Un <mark>parcours éducationnel</mark>, un ensemble suivi d'expériences d'apprentissage effectuées par quelqu'un·e sous le contrôle d'une institution d'éducation formelle au cours d'une période donnée.</p>
+          <p>Par extension : un <strong>parcours prescrit</strong> par une institution scolaire, c'est-à-dire un programme ou ensemble de programmes d'apprentissages organisés en cursus.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>La sociologie du curriculum s'intéresse à (Bernstein, 1973) :</strong></p>
+          <ul>
+            <li>Ce qui est <strong>transmis</strong> (contenus, savoirs, compétences)</li>
+            <li><strong>Comment</strong> s'opère cette transmission (méthodes pédagogiques)</li>
+            <li>Comment sont <strong>appréciés les effets</strong> de cette transmission (évaluation)</li>
+          </ul>
+        </div>
+
+        <h3>2) Curriculum formel, curriculum réel, curriculum « caché »</h3>
+
+        <div class="callout ex">
+          <p><strong>Trois niveaux de curriculum :</strong></p>
+          <table class="data">
+            <thead>
+              <tr><th>Type</th><th>Définition</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Curriculum formel</strong></td><td>Prescrit dans les plans d'études, programmes et instructions officielles</td></tr>
+              <tr><td><strong>Curriculum réel</strong></td><td>Ce qui est effectivement transmis par les enseignant·es (choix selon dispositions et contextes)</td></tr>
+              <tr><td><strong>Curriculum caché</strong></td><td>Valeurs, normes, attentes véhiculées par l'organisation et l'évaluation scolaires</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">(Keddie, 1973 ; Perrenoud, 1984)</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p>Il existe toujours un <strong>écart</strong> entre le curriculum formel et le curriculum réel, en raison de l'<strong>autonomie relative des enseignant·es</strong>.</p>
+        </div>
+
+        <h3>3) Les apports de la sociologie du curriculum anglosaxonne</h3>
+
+        <div class="callout danger">
+          <p><strong>Knowledge and Control (M. Young, 1971) :</strong> Ouvrage fondateur de ce courant.</p>
+          <ul>
+            <li>Les savoirs valorisés par l'école <mark>reflètent les hiérarchies sociales</mark></li>
+            <li>Les critères de légitimation dominants privilégient les savoirs :
+              <ul>
+                <li>Les plus <strong>abstraits</strong></li>
+                <li>Les plus <strong>coupés de la vie quotidienne</strong></li>
+                <li>Les plus dépendants de la <strong>codification écrite</strong></li>
+                <li>Les plus adaptés aux <strong>évaluations formelles</strong></li>
+              </ul>
+            </li>
+            <li>→ Ces savoirs correspondent aux valeurs et pratiques des <strong>groupes dominants</strong></li>
+          </ul>
+        </div>
+
+        <h3>4) En maternelle et au primaire : pédagogie expressive et « invisible »</h3>
+
+        <div class="callout points">
+          <p><strong>Les évolutions de l'école maternelle française (Plaisance, 1986) :</strong></p>
+        </div>
+
+        <table class="data">
+          <thead>
+            <tr><th>Critère</th><th>Modèle productif (1945-1960)</th><th>Modèle expressif (1960-1980)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Attente principale</strong></td><td>Les élèves doivent <strong>produire</strong></td><td>Les élèves doivent faire preuve de <strong>créativité</strong></td></tr>
+            <tr><td><strong>Évaluation</strong></td><td>Critères de <strong>conformité</strong> à des normes précises et d'<strong>utilité</strong></td><td>Critères renvoyant à des <strong>qualités personnelles</strong>, sans référence à l'utilité</td></tr>
+            <tr><td><strong>Qualités valorisées</strong></td><td>Application des règles, soin, discipline</td><td>Curiosité, originalité, autonomie, coopération</td></tr>
+            <tr><td><strong>Classe sociale correspondante</strong></td><td><strong>Classes populaires</strong></td><td><strong>Classes moyennes et supérieures</strong> (fractions intellectuelles)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>5) L'autonomie de l'élève au centre (Durler, 2015)</h3>
+
+        <div class="callout">
+          <p><strong>Durler (2015)</strong> étudie les dispositifs éducatifs mettant au centre le principe de l'<mark>autonomie des élèves</mark>.</p>
+          <p>L'autonomie = modèle d'élève idéal·e capable d'<strong>autocontrainte</strong>, d'<strong>initiative</strong>, capable de s'engager <strong>volontairement et dans la durée</strong> dans des activités d'apprentissage.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Quatre formes d'engagement attendues chez les élèves :</strong></p>
+          <ol>
+            <li><strong>Engagement intellectuel</strong> — Maîtrise des processus cognitifs</li>
+            <li><strong>Engagement instrumental</strong> — Contrôle de l'organisation pratique du travail</li>
+            <li><strong>Engagement moral</strong> — Adoption du principe de responsabilité individuelle</li>
+            <li><strong>Engagement réflexif</strong> — Considération de son expérience comme objet de questionnement</li>
+          </ol>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Tensions et paradoxes de l'injonction à l'autonomie :</strong></p>
+          <ul>
+            <li><strong>Dissonance cognitive</strong> des enseignant·es : promouvoir l'autonomie face à des élèves contraint·es d'être là et d'obéir</li>
+            <li>Exemple : les élèves doivent pouvoir « travailler à leur rythme » mais « au bon rythme »</li>
+            <li>Déploiement de <strong>techniques de cadrage</strong> pour faire face aux résistances</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Conséquences :</strong></p>
+          <ul>
+            <li><strong>Mobilisation très forte des familles</strong> exigée (devoirs, organisation de la vie scolaire, rentabilisation des loisirs)</li>
+            <li><strong>Essentialisation</strong> de la réussite et de l'échec (individualisation, psychologisation)</li>
+            <li><strong>Difficultés des parents des classes populaires</strong> à s'approprier ce modèle</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- C. SOCIALISATION PAR NIVEAU -->
+      <section class="card" id="socialisation">
+        <div class="copybar"><button class="btn ghost" data-copy="#socialisation">📋 Copier</button></div>
+        <h2>C. La socialisation scolaire au travers des savoirs, de la discipline et du groupe de pairs</h2>
+        
+        <h3>1) À l'école primaire</h3>
+
+        <h4>Évolution des contenus</h4>
+
+        <div class="callout">
+          <p>L'<strong>éloignement de l'école primaire du monde du travail</strong> (après la 2e guerre mondiale) se traduit par :</p>
+          <ul>
+            <li>Un <strong>rétrécissement de l'univers</strong> présenté aux enfants (la présence du monde du travail s'estompe au profit de l'univers de la famille et des ami·es)</li>
+            <li>Un discours moins centré sur les exigences de la vie et plus focalisé sur l'<strong>imaginaire enfantin</strong> (Dandurand, 1972)</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p>Avec l'allongement de la scolarité, les aspects techniques de l'apprentissage tendent à être minorés et présentés comme des <strong>conditions d'accès aux savoirs</strong> plus élaborés des niveaux supérieurs (Garcia et Oller, 2015).</p>
+        </div>
+
+        <h4>Rapport aux savoirs, au travail scolaire et à l'évaluation</h4>
+
+        <div class="callout points">
+          <p><strong>Rapport aux savoirs (Rayou, 1999) :</strong></p>
+          <ul>
+            <li>Les enfants de l'école primaire <strong>adhèrent fortement</strong> aux finalités et aux savoirs scolaires</li>
+            <li>L'acquisition de connaissances apparaît comme une étape <strong>incontournable pour devenir adulte</strong></li>
+            <li>Les savoirs sont perçus comme des objets <strong>immuables et incontestables</strong> (dans les livres, détenus par les enseignant·es)</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>MAIS</strong> on observe des <strong>processus précoces de décrochage</strong> (Sirota, 1988), souvent discrets, auxquels contribuent les <mark>pédagogies invisibles</mark> qui désorientent les élèves de milieu populaire :</p>
+          <ul>
+            <li>Opacité des attentes intellectuelles et sociales</li>
+            <li>Façons de faire peu explicites</li>
+            <li>Modes d'évaluation flous</li>
+          </ul>
+          <p class="muted">(Bautier, 2003 ; Bonnéry, 2004)</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Rapport au travail (Rayou, 1999) :</strong></p>
+          <ul>
+            <li>Les jeunes écolier·es acceptent pleinement la <strong>légitimité du travail scolaire</strong> (lien direct travail → savoirs + plaisir aux maîtres·ses et parents)</li>
+            <li><strong>MAIS</strong> les écolier·es de milieu populaire sont plus tiraillé·es entre les demandes <strong>concurrentes et parfois contradictoires</strong> de leur famille et de l'école</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Rapport à l'évaluation et aux « chouchous » (Dubet et Martucelli, 1996 ; Rayou, 1999) :</strong></p>
+          <ul>
+            <li>Le jugement des enseignant·es est <strong>rarement mis en question</strong></li>
+            <li>L'élection des « chouchous » est acceptée si elle se fait sur la base d'une <strong>excellence évidente</strong> pour tous·tes</li>
+            <li>Le « chouchou » incarne des <strong>valeurs auxquelles adhèrent la majorité</strong> des enfants</li>
+            <li>Il/elle permet de vérifier qu'il est possible de participer du « Vrai et du Bien » que représentent les enseignant·es</li>
+          </ul>
+        </div>
+
+        <h4>La socialisation entre pairs : la cour de récréation</h4>
+
+        <div class="callout warn-box">
+          <p><strong>Différences France/Angleterre (Welply) :</strong></p>
+          <ul>
+            <li><strong>Angleterre :</strong> cour très structurée par équipements et activités organisées par les enseignant·es</li>
+            <li><strong>France :</strong> cour organisée essentiellement par les enfants</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>En France, la cour peut devenir un espace de « non loi » :</strong></p>
+          <ul>
+            <li>Organisation fondée sur la <strong>force ou la menace</strong></li>
+            <li>Domination des grand·es sur les petit·es</li>
+            <li>Domination des <strong>garçons sur les filles</strong></li>
+            <li>Le <strong>« bullying »</strong> entre élèves est fréquent</li>
+          </ul>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Organisation enfantine de la cour (Delalande, 2007 ; Rayou, 1999) :</strong></p>
+          <ul>
+            <li><strong>« Domination traditionnelle »</strong> : intégration par imitation et adhésion à des façons de faire → unité sociale et culturelle, jeux et folklore enfantin</li>
+            <li><strong>Organisation « contractuelle »</strong> : les jeux nécessitent de véritables <strong>contrats ritualisés</strong> → nul·le n'est censé·e ignorer les règles, le/la « déviant·e » est vite sanctionné·e</li>
+          </ul>
+          <p>Ces règles relèvent d'une <mark>autonomie enfantine</mark> dans la définition de principes légitimes, de hiérarchies et des modes de médiation.</p>
+        </div>
+
+        <h3>2) Au collège</h3>
+
+        <h4>Le rapport au savoir et l'implication dans le travail scolaire</h4>
+
+        <div class="callout">
+          <p><strong>Évolution de l'intérêt intellectuel :</strong></p>
+          <ul>
+            <li>Un véritable intérêt intellectuel peut <strong>émerger</strong>, mais il reste <strong>fragile</strong> car il dépend fortement de l'attitude des professeur·es et des camarades</li>
+            <li>Un rapport plus <strong>instrumental</strong> apparaît (s'asseoir au premier rang, investir davantage certaines matières)</li>
+          </ul>
+          <p class="muted">(Charlot et al. 1992 ; Dubet et Martucelli, 1996b ; Cousin et Felouzis, 2002)</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Effondrement de la motivation au cours des 4 années de collège (Grisay, 1993, 1997) :</strong></p>
+          <p>La proportion de collégien·nes estimant leur travail « intéressant », « passionnant » ou « utile pour l'avenir » <strong>diminue fortement</strong>.</p>
+          <p><strong>Causes :</strong></p>
+          <ul>
+            <li>Sentiment de <strong>déclin du soutien familial</strong></li>
+            <li>Impression d'un enseignement <strong>moins structuré</strong></li>
+            <li>Enseignant·es moins disposé·es à aider dans l'organisation du travail</li>
+            <li><strong>Réduction objective des chances de succès</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Conséquences de la prégnance du classement (Merle, 1993 ; Grisay, 1997) :</strong></p>
+          <p>Le classement jette un <strong>profond discrédit</strong> sur les buts et moyens de l'institution. Apparaissent comme moyens légitimes :</p>
+          <ul>
+            <li>La <strong>triche</strong></li>
+            <li>La <strong>rentabilisation</strong> la plus efficace de l'investissement</li>
+            <li>La <strong>négociation</strong> des notes</li>
+          </ul>
+        </div>
+
+        <h4>« Climat » et sanctions au collège</h4>
+
+        <div class="callout">
+          <p><strong>Augmentation des comportements déviants et des sanctions :</strong></p>
+          <ul>
+            <li>Les sanctions les plus lourdes (exclusions temporaires) sont surtout présentes dans les <strong>établissements défavorisés de banlieue</strong> (Debarbieux et al., 1999)</li>
+            <li>Elles concernent plus souvent : élèves de <strong>faible niveau</strong>, en <strong>retard</strong>, <strong>garçons</strong>, élèves de <strong>milieux populaires</strong>, habitant en <strong>HLM</strong></li>
+            <li>Contrairement aux perceptions, les élèves d'<strong>origine immigrée ne font pas l'objet de plus de sanctions</strong> (une fois les autres dimensions prises en compte) (Grimault-Leprince et Merle, 2008)</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Sanctions mal vécues (Douat, 2003 ; Hedibel, 2003 ; Merle, 2002) :</strong></p>
+          <ul>
+            <li>Agent·es demandant aux élèves d'avouer leurs fautes <strong>sans jamais se remettre en cause</strong></li>
+            <li><strong>50% des collégien·nes</strong> déclarent se sentir parfois/souvent <strong>humilié·es</strong> par des professeur·es qui stigmatisent publiquement leurs erreurs, se moquent d'eux en faisant référence à des caractéristiques personnelles/familiales</li>
+          </ul>
+        </div>
+
+        <h4>Willis : la « résistance scolaire » et l'intégration au monde ouvrier</h4>
+
+        <div class="callout points">
+          <p><strong>Willis P., Learning to labour (1977) :</strong></p>
+          <p><em>L'école des ouvriers. Comment les enfants d'ouvriers obtiennent des boulots d'ouvriers</em></p>
+          <p>Étude d'un petit groupe d'élèves fils d'ouvriers → comportements de <strong>résistance à la scolarisation</strong> s'opposant au message « intégrateur » de l'école :</p>
+          <ul>
+            <li>Opposition entre « eux » (enseignants) et « nous »</li>
+            <li>Opposition aux autres élèves : les « <strong>gars</strong> » versus les « <strong>fayots</strong> »</li>
+            <li>Recours à la <strong>rigolade</strong>, formes multiples de déviance</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Thèse principale de Willis :</strong></p>
+          <p>Les pratiques des « gars » contribuent à l'<mark>intégration au monde ouvrier</mark> de deux façons :</p>
+          <ol>
+            <li>Par l'<strong>actualisation dans le monde scolaire</strong> des pratiques du monde ouvrier (ralentissement du travail, sabotage des tâches, ridiculisation des « managers »…)</li>
+            <li>Par leur participation à la <strong>construction d'un échec scolaire</strong> qui détermine leur orientation précoce vers le monde du travail</li>
+          </ol>
+        </div>
+
+        <h3>3) Au lycée</h3>
+
+        <h4>Les variations dans les contenus selon les filières (Tanguy, 1983)</h4>
+
+        <table class="data">
+          <thead>
+            <tr><th>Critère</th><th>Filières générales</th><th>Filières professionnelles</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Type de savoirs</strong></td><td>Savoirs intellectuels, disciplines proches du supérieur</td><td>Techniques et savoirs pratiques, procédés séparés de leurs principes (« recettes »)</td></tr>
+            <tr><td><strong>Valeur des connaissances</strong></td><td>Valeur <strong>en soi</strong></td><td>Valeur <strong>d'usage</strong></td></tr>
+            <tr><td><strong>Centre d'intérêt</strong></td><td>L'Homme, son histoire, ses réalisations</td><td>La matière</td></tr>
+            <tr><td><strong>Enracinement</strong></td><td>Culture légitime</td><td>Pratique</td></tr>
+            <tr><td><strong>Organisation</strong></td><td>Tournée vers l'individu (épreuves facultatives)</td><td>Tournée vers la masse (enseignement obligatoire)</td></tr>
+            <tr><td><strong>Travail</strong></td><td>Grande importance du travail hors de la classe</td><td>Grande importance de la présence (semaines proches des salarié·es)</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Le rapport au savoir et au travail scolaire</h4>
+
+        <div class="callout">
+          <p><strong>Au lycée :</strong></p>
+          <ul>
+            <li>L'intérêt intellectuel « pur » <strong>émerge</strong> et peut soutenir la mobilisation indépendamment des professeur·es, parents ou résultats</li>
+            <li><strong>MAIS</strong> l'<strong>instrumentalisme devient très prégnant</strong> (diversité des matières, charge de travail, poids des contrôles, horizon du bac)</li>
+          </ul>
+          <p class="muted">(Dubet et Martucelli, 1996b)</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>L'idéologie de l'effort dans les lycées de masse (Barrère, 1997) :</strong></p>
+          <ul>
+            <li>L'<strong>idéologie de l'effort</strong> s'est substituée à l'<strong>idéologie des dons</strong></li>
+            <li>Fort consensus : les inégalités de réussite = résultat d'un <strong>manque de travail</strong></li>
+            <li><strong>POURTANT</strong> : la majorité des élèves (des « <strong>forçats</strong> ») travaille beaucoup <strong>sans corrélation</strong> nécessaire entre temps passé et résultats</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Figures de lycéen·nes au travail (Dubet, 1991 ; Barrère, 1997) :</strong></p>
+          <table class="data">
+            <tbody>
+              <tr><td><strong>« Héritiers·ères »</strong></td><td>Mépris affiché pour les exigences du travail scolaire + forte reconnaissance du rôle culturel de l'école</td></tr>
+              <tr><td><strong>« Bosseurs·euses »</strong></td><td>Bon·nes élèves travailleur·euses, travail comme vocation ou contrainte intériorisée</td></tr>
+              <tr><td><strong>« Fumistes »</strong></td><td>Se protègent des blessures identitaires des mauvaises évaluations par le non-travail évident</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Stratégies de négociation des notes (Merle, 1993 ; Barrère, 1997) :</strong></p>
+          <ul>
+            <li><strong>Contestation indirecte :</strong> larmes, expressions de découragement ou de colère</li>
+            <li><strong>Contestation directe :</strong> faire valoir le travail accompli (conviction que faire son travail = source de mérite scolaire)</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Le « compromis lycéen » sur la triche (Rayou, 1998) :</strong></p>
+          <p>La triche est fort répandue et rarement dénoncée car chacun a le <strong>droit de travailler à sa réussite personnelle</strong>, quitte à enfreindre des règles, pour autant que ces infractions restent <strong>discrètes et potentiellement ouvertes à tous</strong>.</p>
+        </div>
+
+        <h4>Le rapport au savoir des lycéen·nes des milieux populaires</h4>
+
+        <div class="callout">
+          <p><strong>Celles/ceux qui réussissent</strong> combinent une posture <strong>instrumentale</strong> (rentabiliser les efforts) avec un réel <strong>intérêt intellectuel</strong> (Bautier et Rochex, 1998).</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Celles/ceux en difficulté</strong> (surtout filières technologiques et professionnelles) développent des comportements de <mark>« décrochage »</mark> :</p>
+          <ul>
+            <li>Comportements de <strong>retrait</strong></li>
+            <li><strong>Absentéisme</strong> plus ou moins marqué</li>
+            <li><strong>Auto-exclusion</strong></li>
+          </ul>
+          <p class="muted">(Broccolichi, 2000 ; Palheta, 2007)</p>
+        </div>
+
+        <h4>Déviance, participation et relations entre élèves</h4>
+
+        <div class="callout">
+          <p><strong>Manifestations de déviance :</strong></p>
+          <ul>
+            <li>Quelques élèves se révoltent contre les <strong>normes et les buts</strong> de l'institution</li>
+            <li>Ces comportements restent <strong>minoritaires</strong> et le fait d'individus isolés</li>
+            <li>Difficile d'y voir une culture « anti-école » comme au Royaume-Uni (Hargreaves, 1967 ; Lacey, 1970)</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Exception : lycées professionnels masculins (Depoilly, 2017) :</strong></p>
+          <p>On observe une <mark>« affirmation virile de soi »</mark> chez les garçons : démonstrations de force, bagarres pour établir un rapport de force avec les enseignant·es et entretenir la <strong>domination masculine</strong> vis-à-vis des filles.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Absence d'identification collective (Dubet, 1991 ; Barrère et Martucelli, 1998 ; Rayou, 2000) :</strong></p>
+          <ul>
+            <li>Pas de groupes structurés, ni d'associations d'élèves, ni de rites collectifs (bizutage)</li>
+            <li><strong>Désintérêt</strong> vis-à-vis des dispositifs pédagogiques et juridiques créés dans les années 1990</li>
+            <li><strong>Raisons :</strong> perception de « fausses offres » transformant leurs demandes à des fins institutionnelles + souci de limiter l'emprise de l'institution et d'éviter les divisions</li>
+          </ul>
+        </div>
+
+        <h3>4) Les premières années de l'enseignement supérieur</h3>
+
+        <h4>La « fabrication d'une jeunesse dominante » dans les classes préparatoires (Darmon, 2015)</h4>
+
+        <div class="callout danger">
+          <p><strong>Une institution « enveloppante » :</strong></p>
+          <ul>
+            <li>Englobe la vie des élèves mais n'exerce pas une influence <strong>uniforme</strong></li>
+            <li>Vise la <strong>singularisation et individualisation</strong> des élèves (détermination du rang)</li>
+          </ul>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Pressions exercées :</strong></p>
+          <ul>
+            <li><mark>« Apprendre l'urgence et par l'urgence »</mark></li>
+            <li>Apprentissage de la gestion du temps → « maîtres et esclaves du temps »</li>
+            <li>Violence « retenue » + focalisation sur la maximalisation de la vie biologique et psychique</li>
+            <li>Acquisition d'une <strong>disposition pragmatique</strong> aux savoirs et à leur évaluation + <strong>disposition réflexive</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Deux modalités de fabrication d'une jeunesse dominante :</strong></p>
+          <table class="data">
+            <thead>
+              <tr><th>Critère</th><th>Prépas scientifiques</th><th>Prépas commerciales</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Visée dominante</strong></td><td>Réflexive</td><td>Instrumentale et expressive</td></tr>
+              <tr><td><strong>Travail sur soi</strong></td><td>—</td><td>Hexis corporelle, apparence physique et vestimentaire</td></tr>
+              <tr><td><strong>Rapport aux règles</strong></td><td><strong>Soumission</strong> aux règles temporelles et de travail</td><td>Rapport <strong>tendu et combattif</strong> à l'urgence</td></tr>
+              <tr><td><strong>Ethos</strong></td><td><strong>Ascétisme</strong></td><td><strong>Hédonisme</strong> (souci de « vivre dans le siècle »)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <p>Le maintien <strong>inégal</strong> par les élèves d'une « vie clandestine » parallèlement aux exigences de l'institution.</p>
+        </div>
+
+        <h4>L'adaptation des enseignant·es dans l'université de masse</h4>
+
+        <div class="callout warn-box">
+          <p><strong>Contexte :</strong></p>
+          <p>Passage du baccalauréat du statut de <strong>« barrière »</strong> à celui de <strong>« passeport »</strong> → les universités ont absorbé les « <strong>nouveaux·elles étudiant·es</strong> » (Erlich, 1998).</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Débats sur la « secondarisation » ou « scolarisation » de l'université :</strong></p>
+          <ul>
+            <li><strong>Certains chercheurs</strong> constatent une forte similitude avec le secondaire :
+              <ul>
+                <li>Adaptation des pratiques pédagogiques (dicter les cours, supports à la prise de notes)</li>
+                <li>Contenus ne procédant pas seulement de la recherche (David, 2015)</li>
+              </ul>
+            </li>
+            <li><strong>D'autres</strong> font état d'une <strong>dissociation</strong> :
+              <ul>
+                <li>Pédagogie proche du secondaire (technique + souci de motivation)</li>
+                <li>Savoirs encore caractérisés par une « ouverture » propre à la « forme universitaire » (Bourgin, 2011)</li>
+              </ul>
+            </li>
+            <li><strong>D'autres encore</strong> évoquent des <strong>variations importantes selon les disciplines</strong> et des <strong>effets de site</strong> (Boyer et Coridian, 2002 ; Felouzis, 2001)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- VOCABULAIRE -->
+      <section class="card" id="vocabulary">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocabulary">📋 Copier</button></div>
+        <h2>📖 Vocabulaire et auteurs clés</h2>
+        
+        <h3>🎓 Concepts — Théories macrosociologiques</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Socialisation scolaire</strong></td><td>Processus par lequel l'école transmet normes, valeurs et façonne les individus</td></tr>
+            <tr><td><strong>Théories de la correspondance</strong></td><td>Correspondance entre ce que l'école inculque et ce que les employeurs attendent</td></tr>
+            <tr><td><strong>Deux réseaux scolaires</strong></td><td>Baudelot & Establet — Primaire-professionnel vs secondaire-supérieur</td></tr>
+            <tr><td><strong>Aliénation</strong></td><td>Non-participation des élèves et enseignant·es à la définition de ce qui est enseigné</td></tr>
+            <tr><td><strong>Cooptation</strong></td><td>Collins — L'école favorise ceux qui correspondent aux critères des groupes dominants</td></tr>
+            <tr><td><strong>Autonomie relative de l'école</strong></td><td>L'école dispose d'une marge de manœuvre vis-à-vis du monde de la production</td></tr>
+            <tr><td><strong>Forme scolaire</strong></td><td>Vincent — Modèle de transmission privilégiant l'écrit, la discipline, la rationalisation du temps</td></tr>
+            <tr><td><strong>Extension de la forme scolaire</strong></td><td>Le mode scolaire devient dominant hors de l'école (famille, crèche, loisirs)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Sociologie du curriculum</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Curriculum</strong></td><td>Parcours éducationnel, ensemble d'expériences d'apprentissage sous contrôle institutionnel</td></tr>
+            <tr><td><strong>Curriculum formel</strong></td><td>Ce qui est prescrit dans les programmes officiels</td></tr>
+            <tr><td><strong>Curriculum réel</strong></td><td>Ce qui est effectivement transmis par les enseignant·es</td></tr>
+            <tr><td><strong>Curriculum caché</strong></td><td>Valeurs, normes, attentes véhiculées implicitement par l'organisation scolaire</td></tr>
+            <tr><td><strong>Modèle productif</strong></td><td>Plaisance — Maternelle 1945-1960 : conformité, utilité, discipline (classes populaires)</td></tr>
+            <tr><td><strong>Modèle expressif</strong></td><td>Plaisance — Maternelle 1960-1980 : créativité, originalité, autonomie (classes moyennes+)</td></tr>
+            <tr><td><strong>Pédagogie invisible</strong></td><td>Attentes implicites, critères flous, désorientation des élèves populaires</td></tr>
+            <tr><td><strong>Injonction à l'autonomie</strong></td><td>Durler — Modèle de l'élève idéal capable d'autocontrainte et d'initiative</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Socialisation par niveau</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Société de cour</strong></td><td>Organisation de la cour de récréation par les enfants</td></tr>
+            <tr><td><strong>Domination traditionnelle</strong></td><td>Intégration par imitation et adhésion aux façons de faire</td></tr>
+            <tr><td><strong>Organisation contractuelle</strong></td><td>Jeux nécessitant des contrats ritualisés entre enfants</td></tr>
+            <tr><td><strong>Bullying</strong></td><td>Harcèlement entre élèves</td></tr>
+            <tr><td><strong>Effondrement de la motivation</strong></td><td>Grisay — Baisse de l'intérêt au cours des 4 années de collège</td></tr>
+            <tr><td><strong>Compromis lycéen</strong></td><td>Rayou — Acceptation tacite de la triche si elle reste discrète et ouverte à tous</td></tr>
+            <tr><td><strong>Idéologie de l'effort</strong></td><td>Croyance que les inégalités = manque de travail</td></tr>
+            <tr><td><strong>Idéologie des dons</strong></td><td>Croyance que la réussite dépend de capacités innées</td></tr>
+            <tr><td><strong>Les « gars » vs les « fayots »</strong></td><td>Willis — Opposition entre élèves résistants et élèves conformistes</td></tr>
+            <tr><td><strong>Décrochage</strong></td><td>Comportements de retrait, absentéisme, auto-exclusion</td></tr>
+            <tr><td><strong>Affirmation virile de soi</strong></td><td>Depoilly — Comportements de domination masculine en lycée pro</td></tr>
+          </tbody>
+        </table>
+
+        <h3>📊 Concepts — Enseignement supérieur</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Institution enveloppante</strong></td><td>Darmon — Classes préparatoires englobant la vie des élèves</td></tr>
+            <tr><td><strong>« Apprendre l'urgence »</strong></td><td>Darmon — Pression temporelle en prépa</td></tr>
+            <tr><td><strong>Ascétisme vs hédonisme</strong></td><td>Darmon — Prépas scientifiques (soumission) vs commerciales (combativité)</td></tr>
+            <tr><td><strong>Nouveaux·elles étudiant·es</strong></td><td>Erlich — Étudiants issus de la massification</td></tr>
+            <tr><td><strong>Secondarisation / Scolarisation</strong></td><td>Débat sur l'adaptation de l'université au nouveau public</td></tr>
+            <tr><td><strong>Bac « barrière » vs « passeport »</strong></td><td>Évolution du statut du baccalauréat</td></tr>
+          </tbody>
+        </table>
+
+        <h3>👤 Auteurs à connaître</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><strong>Émile Durkheim</strong></td><td>L'évolution pédagogique en France (1938) — Valeurs dominantes et modèle jésuite</td></tr>
+            <tr><td><strong>Baudelot & Establet</strong></td><td>L'école capitaliste en France (1971) — Deux réseaux scolaires</td></tr>
+            <tr><td><strong>Bowles & Gintis</strong></td><td>Schooling in Capitalist America (1976) — Correspondance école/travail</td></tr>
+            <tr><td><strong>R. Collins</strong></td><td>1971, 1979 — Conflits entre groupes de statut, cooptation</td></tr>
+            <tr><td><strong>Guy Vincent</strong></td><td>1980, 1994 — Concept de « forme scolaire »</td></tr>
+            <tr><td><strong>J.-C. Forquin</strong></td><td>1983 — Définition du curriculum</td></tr>
+            <tr><td><strong>Basil Bernstein</strong></td><td>1973 — Sociologie du curriculum</td></tr>
+            <tr><td><strong>M. Young</strong></td><td>Knowledge and Control (1971) — Savoirs et hiérarchies sociales</td></tr>
+            <tr><td><strong>Keddie</strong></td><td>1973 — Curriculum caché</td></tr>
+            <tr><td><strong>Philippe Perrenoud</strong></td><td>1984 — Curriculum caché</td></tr>
+            <tr><td><strong>Éric Plaisance</strong></td><td>1986 — Évolutions de l'école maternelle (modèle productif/expressif)</td></tr>
+            <tr><td><strong>Héloïse Durler</strong></td><td>2015 — L'autonomie de l'élève au centre</td></tr>
+            <tr><td><strong>Patrick Rayou</strong></td><td>1998, 1999, 2000 — Rapport aux savoirs, cour de récréation, compromis lycéen</td></tr>
+            <tr><td><strong>Dubet & Martucelli</strong></td><td>1996 — Rapport à l'évaluation, « chouchous »</td></tr>
+            <tr><td><strong>Bautier & Rochex</strong></td><td>1998, 2003 — Pédagogies invisibles, lycéen·nes populaires</td></tr>
+            <tr><td><strong>Bonnéry</strong></td><td>2004 — Décrochage précoce</td></tr>
+            <tr><td><strong>Sirota</strong></td><td>1988 — Processus précoces de décrochage</td></tr>
+            <tr><td><strong>Delalande</strong></td><td>2007 — Cour de récréation, autonomie enfantine</td></tr>
+            <tr><td><strong>Grisay</strong></td><td>1993, 1997 — Effondrement de la motivation au collège</td></tr>
+            <tr><td><strong>Merle</strong></td><td>1993, 2002 — Négociation des notes, humiliation au             collège</td></tr>
+            <tr><td><strong>Paul Willis</strong></td><td>Learning to Labour (1977) — Résistance scolaire et reproduction (les « gars »)</td></tr>
+            <tr><td><strong>Lucie Tanguy</strong></td><td>1983 — Variations des contenus selon les filières</td></tr>
+            <tr><td><strong>Anne Barrère</strong></td><td>1997 — Les lycéens au travail (forçats, fumistes, héritiers)</td></tr>
+            <tr><td><strong>Dubet</strong></td><td>1991 — Les lycéens ; 2014 — Corporation enseignante</td></tr>
+            <tr><td><strong>Broccolichi</strong></td><td>2000 — Décrochage scolaire</td></tr>
+            <tr><td><strong>Ugo Palheta</strong></td><td>2007 — Enseignement professionnel</td></tr>
+            <tr><td><strong>Séverine Depoilly</strong></td><td>2017 — Affirmation virile en lycée professionnel</td></tr>
+            <tr><td><strong>Muriel Darmon</strong></td><td>Classes préparatoires (2015) — Institution enveloppante, gestion du temps</td></tr>
+            <tr><td><strong>Valérie Erlich</strong></td><td>1998 — Les nouveaux étudiants</td></tr>
+            <tr><td><strong>Felouzis</strong></td><td>2001 — Effets de site à l'université</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SYNTHÈSE -->
+      <section class="card" id="synthese">
+        <div class="copybar"><button class="btn ghost" data-copy="#synthese">📋 Copier</button></div>
+        <h2>🎯 Synthèse — Points essentiels</h2>
+        
+        <div class="callout points">
+          <p><strong>A. Théories de la socialisation (Macrosociologie) :</strong></p>
+          <ul>
+            <li><strong>Durkheim :</strong> L'école relaie les valeurs dominantes (ex: modèle chrétien/jésuite).</li>
+            <li><strong>Marxistes (Baudelot/Establet, Bowles/Gintis) :</strong> Correspondance structurale entre école et usine. Deux réseaux (primaire-pro / secondaire-sup) pour former deux types de travailleurs.</li>
+            <li><strong>Weber/Bourdieu :</strong> Autonomie relative de l'école. Elle sert les dominants via la cooptation ou l'illusion de l'autonomie (légitimation des inégalités).</li>
+            <li><strong>Vincent :</strong> La <strong>forme scolaire</strong> (écrit, discipline, temps rationnel) s'étend à toute la société.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <p><strong>B. Sociologie du curriculum :</strong></p>
+          <ul>
+            <li>Distinction <strong>Curriculum Formel</strong> (prescrit) / <strong>Réel</strong> (enseigné) / <strong>Caché</strong> (implicite).</li>
+            <li><strong>Maternelle :</strong> Passage du modèle <em>productif</em> (conformité) au modèle <em>expressif</em> (créativité), favorisant les classes supérieures.</li>
+            <li><strong>L'injonction à l'autonomie (Durler) :</strong> Modèle d'élève idéal difficile pour les classes populaires, demandant une forte mobilisation familiale.</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>C. Socialisation par niveau :</strong></p>
+          <ul>
+            <li><strong>Primaire :</strong> Adhésion aux savoirs, mais décrochage précoce via pédagogies invisibles. Cour de récréation = société d'enfants (parfois violente).</li>
+            <li><strong>Collège :</strong> Effondrement de la motivation, montée de l'instrumentalisme. Sanctions vécues comme humiliantes.</li>
+            <li><strong>Willis :</strong> La "culture anti-école" des gars prépare à l'acceptation de la condition ouvrière.</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>D. Lycée et Supérieur :</strong></p>
+          <ul>
+            <li><strong>Lycée :</strong> Idéologie de l'effort ("forçats" vs "fumistes"). Négociation des notes et "compromis" sur la triche. Différence savoir en soi (Général) vs savoir d'usage (Pro).</li>
+            <li><strong>Prépas (Darmon) :</strong> Institution enveloppante. Ascétisme (scientifique) vs Hédonisme (eco). Fabrication d'une jeunesse dominante.</li>
+            <li><strong>Université :</strong> Adaptation à la massification ("nouveaux étudiants") et débat sur la "secondarisation".</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Conclusion générale :</strong></p>
+          <p>L'école ne transmet pas uniquement des savoirs neutres. Elle façonne des individus adaptés à des positions sociales spécifiques via des curricula cachés, des modes de discipline et des rapports au savoir différenciés selon les filières et les origines sociales.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Gestion du thème et impression
+  $('#toggleTheme').addEventListener('click', () => {
+    document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+  $('#btnPrint').addEventListener('click', () => window.print());
+  $('#btnScrollFC').addEventListener('click', () => $('#flashcards').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
+  // Boutons de copie
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText.trim());
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      } catch (e) {
+        btn.textContent = '❌ Erreur';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      }
+    });
+  });
+
+  // Données des Flashcards (Partie V)
+  const CARDS = [
+    { q: "Selon Durkheim, que reflètent les idéaux pédagogiques ?", a: "Ils reflètent et relaient les valeurs dominantes de l'époque (ex: modèle chrétien de conversion, modèle jésuite de compétition)." },
+    { q: "Quelle est la thèse centrale des théories marxistes (Baudelot/Establet, Bowles/Gintis) ?", a: "Il existe une correspondance structurale entre les normes scolaires et les exigences du capitalisme (former une main-d'œuvre docile ou des cadres)." },
+    { q: "Quels sont les deux réseaux scolaires identifiés par Baudelot et Establet ?", a: "1) Primaire-professionnel (main d'œuvre manuelle, docilité)\n2) Secondaire-supérieur (cadres, travail intellectuel)." },
+    { q: "Qu'est-ce que la « forme scolaire » selon Guy Vincent ?", a: "Un mode de socialisation apparu au 17e s. caractérisé par l'écrit, la discipline, la rationalisation du temps et la séparation savoir/faire." },
+    { q: "Définition du curriculum caché (Perrenoud/Keddie).", a: "Les valeurs, normes et attentes implicites véhiculées par l'organisation scolaire et l'évaluation, au-delà des programmes officiels." },
+    { q: "Comment l'école maternelle a-t-elle évolué selon Plaisance ?", a: "Passage d'un modèle productif (conformité, classes pop) à un modèle expressif (créativité, classes sup) entre 1945 et 1980." },
+    { q: "Quel problème pose l'injonction à l'autonomie (Durler) ?", a: "Elle crée un paradoxe (être autonome sous la contrainte) et favorise les élèves dont les familles peuvent accompagner cette exigence (inégalités)." },
+    { q: "Quelle est la différence d'organisation des cours de récréation France vs Angleterre ?", a: "Angleterre : structurée par les adultes.\nFrance : organisée par les enfants (« société de cour »), risque de loi du plus fort." },
+    { q: "Que se passe-t-il avec la motivation au collège (Grisay) ?", a: "Effondrement de la motivation intellectuelle au profit de l'instrumentalisme (travailler pour la note)." },
+    { q: "Qu'a montré Paul Willis dans « Learning to Labour » ?", a: "Que la culture anti-école des « gars » (résistance, rire) prépare paradoxalement leur intégration volontaire à la condition ouvrière." },
+    { q: "Quelle différence de contenu entre filières générales et professionnelles (Tanguy) ?", a: "Générales : savoirs en soi, culture, individu.\nProfessionnelles : savoirs d'usage, pratique, collectif." },
+    { q: "Quelles sont les figures lycéennes identifiées par Barrère ?", a: "Les forçats (travaillent beaucoup, réussite incertaine), les fumistes (non-travail protecteur), les héritiers (aisance) et les bosseurs." },
+    { q: "Qu'est-ce que le « compromis lycéen » sur la triche (Rayou) ?", a: "La triche est tolérée par les pairs si elle sert la réussite individuelle sans nuire aux autres et reste discrète." },
+    { q: "Comment Darmon décrit-elle les classes préparatoires ?", a: "Comme une institution « enveloppante » qui fabrique une jeunesse dominante via la gestion de l'urgence." },
+    { q: "Quelle différence d'ethos entre prépas scientifiques et commerciales ?", a: "Scientifiques : Ascétisme, soumission aux règles.\nCommerciales : Hédonisme, combativité, savoir « vivre dans le siècle »." }
+  ];
+
+  // Logique du jeu de Flashcards
+  let currentIndex = 0;
+  let cardOrder = CARDS.map((_, i) => i);
+  let isFlipped = false;
+  let goodCount = 0;
+  let badCount = 0;
+
+  const flashcard = $('#flashcard');
+  const fcQuestion = $('#fcQuestion');
+  const fcAnswer = $('#fcAnswer');
+  const fcIndex = $('#fcIndex');
+  const fcTotal = $('#fcTotal');
+  const fcBar = $('#fcBar');
+  const fcGood = $('#fcGood');
+  const fcBad = $('#fcBad');
+
+  fcTotal.textContent = CARDS.length;
+
+  function updateCard() {
+    const card = CARDS[cardOrder[currentIndex]];
+    fcQuestion.textContent = card.q;
+    fcAnswer.textContent = card.a;
+    fcIndex.textContent = currentIndex + 1;
+    fcBar.style.width = ((currentIndex + 1) / CARDS.length * 100) + '%';
+    isFlipped = false;
+    flashcard.classList.remove('flipped');
+  }
+
+  function updateScore() {
+    fcGood.textContent = goodCount;
+    fcBad.textContent = badCount;
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    flashcard.classList.toggle('flipped', isFlipped);
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % CARDS.length;
+    updateCard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + CARDS.length) % CARDS.length;
+    updateCard();
+  }
+
+  function shuffleCards() {
+    for (let i = cardOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+    }
+    currentIndex = 0;
+    updateCard();
+  }
+
+  function resetCards() {
+    cardOrder = CARDS.map((_, i) => i);
+    currentIndex = 0;
+    goodCount = 0;
+    badCount = 0;
+    updateCard();
+    updateScore();
+  }
+
+  function speakText() {
+    const text = isFlipped ? CARDS[cardOrder[currentIndex]].a : CARDS[cardOrder[currentIndex]].q;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'fr-FR';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function markKnew() { goodCount++; updateScore(); nextCard(); }
+  function markDidntKnow() { badCount++; updateScore(); nextCard(); }
+
+  // Event Listeners
+  flashcard.addEventListener('click', flipCard);
+  $('#btnFlip').addEventListener('click', flipCard);
+  $('#btnNext').addEventListener('click', nextCard);
+  $('#btnPrev').addEventListener('click', prevCard);
+  $('#btnShuffle').addEventListener('click', shuffleCards);
+  $('#btnReset').addEventListener('click', resetCards);
+  $('#btnSpeak').addEventListener('click', speakText);
+  $('#btnKnew').addEventListener('click', markKnew);
+  $('#btnDidntKnow').addEventListener('click', markDidntKnow);
+
+  // Raccourcis clavier
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    switch(e.code) {
+      case 'Space': e.preventDefault(); flipCard(); break;
+      case 'ArrowRight': e.preventDefault(); nextCard(); break;
+      case 'ArrowLeft': e.preventDefault(); prevCard(); break;
+      case 'KeyG': e.preventDefault(); markKnew(); break;
+      case 'KeyB': e.preventDefault(); markDidntKnow(); break;
+    }
+  });
+
+  // Init
+  updateCard();
+  updateScore();
+})();
+</script>
+</body>
+</html>
